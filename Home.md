@@ -11,7 +11,6 @@ Malaria Case Surveillance requires a dhis 2.20 server.
 ### [1.Environment](#environment)
 ### [2.Database](#database)
 ### [3.Application architecture and workflow](#application-architecture-and-workflow)
-### [4.Special components](#special-components)
 
 ***
 
@@ -64,11 +63,5 @@ Malaria Case Surveillance requires a dhis 2.20 server.
  [User workflow.](Application-architecture-and-workflow#user-workflow)
 
  [Background services.](Application-architecture-and-workflow#background-services)
-
-
-***
-
-## [[Special components]]:
- 
 
 ***
