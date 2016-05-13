@@ -101,7 +101,7 @@ compile 'com.google.guava:guava:18.0'
 
 ### 5.Git branch.
 
-Move the Master branch to development branch.
+Move to development branch.
 
 `git checkout development`
 
