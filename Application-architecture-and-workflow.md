@@ -1,4 +1,4 @@
- [Short summary of the QApp components](Application-architecture-and-workflow#short-summary-of-the-qapp-components)
+ [Short summary of the Malaria Case Surveillance components](Application-architecture-and-workflow#short-summary-of-the-malaria-case-surveillance-components)
 
  [Activities Diagram.](Application-architecture-and-workflow#diagram)
 
@@ -8,7 +8,7 @@
 
 ***
 
-### [Short summary of the QApp components](Application-architecture-and-workflow#short-summary-of-the-qapp-components)
+###  [Short summary of the Malaria Case Surveillance components](Application-architecture-and-workflow#short-summary-of-the-malaria-case-surveillance-components)
 
 Activities:
 
@@ -35,12 +35,12 @@ Database:
 
 | File/Folder| Description  |
 |---|---|
-| iomodules.dhis,exporter| Contains the files to convert from QApp to SDK using the Visitor Pattern. |
-| iomodules.dhis.importer| Contains the files to convert from SDK to QApp using the Visitor Pattern. |
+| iomodules.dhis,exporter| Contains the files to convert from Malaria Case Surveillance to SDK using the Visitor Pattern. |
+| iomodules.dhis.importer| Contains the files to convert from SDK to Malaria Case Surveillance using the Visitor Pattern. |
 | migrations| Contains all the DB Upgrade from the first version.  |
-| model| Contain all the QApp POJOS.  |
+| model| Contain all the Malaria Case Surveillance POJOS.  |
 | AppDatabase | Contains the last datatabase  version and name. |
-| utils| Contains the QApp utils.  |
+| utils| Contains the Malaria Case Surveillance utils.  |
 | utils/PopulateDB.java| Populates the Database from the csv.   |
 | utils/ReadWriteDB.java| Read and write values in the DB.  |
 | utils/Session.java | An application scoped object that stoes transversal information: User, Survey, location, ServiceValues, tabsCache, phoneMetadata. |
