@@ -51,6 +51,8 @@ Malaria Case Surveillance requires a dhis 2.20 server.
 
 [Match Operation](Database#match-operation)
 
+[Scores calculation](Database#score-calculation)
+
 ***
 
 ## [[Application architecture and workflow]]:
