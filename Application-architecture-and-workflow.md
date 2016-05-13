@@ -102,7 +102,18 @@ Other components in main/
 |---|---|
 | views | Overwrite of some views to add new funcionality or changes its functionality.  |
 
+Special Components in Malaria Case Surveillance:
+
+| file| Description |
+|---|---|
+| views.AutoCompleteEditTextPreference.java | This class is used to overwritte the EditPreference to include a autocomplete function. |
+|DynamicTabAdapter| Create a dynamic tab adapter with the pictureapp components. |
+|SwipeDismissTouchListener and SwipeDismissListViewTouchListener | It is used to control the swip between pictureapp components. |
+|ProgressTabStatus|VO that holds info related to the progress of completion in a DynamicTab|
+
+
 The res folder contains all the usual android assets, resources, drawables, layouts...
+
 
 
 ***
