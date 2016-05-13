@@ -1,10 +1,10 @@
-Run application
+[Run application](PictureApp-user-workflow#run-application)
 
-Create, fill and send survey
+[Create, fill and send survey](PictureApp-user-workflow#create-fill-and-send-survey)
 
-Monitor
+[Monitor](PictureApp-user-workflow#monitor)
 
-Change organisation Unit
+[Change organization Unit](PictureApp-user-workflow#change-organization-unit-or-server)
 
 
 ## Run application
@@ -64,20 +64,20 @@ After click on (+) button a new survey will be created.
 |To select the monitor, click in the Monitor option in the application menu.|
 
 
-|![Monitor](https://https://cloud.githubusercontent.com/assets/5302538/15249814/e79dff8a-1921-11e6-8322-649465b17654.png)|
+|![Monitor](https://cloud.githubusercontent.com/assets/5302538/15249814/e79dff8a-1921-11e6-8322-649465b17654.png)|
 |---|
 |The user can introduce a optional phone number.|
 
 
-## Change organisation Unit or server
+## Change organization Unit or server
 
 |![change org uint](https://cloud.githubusercontent.com/assets/5302538/15249811/e792e5aa-1921-11e6-8b97-e74ca203127e.png)|
 |---|
-|To change the organisation unit o the server, click in the settings option in the application menu.|
+|To change the organization unit o the server, click in the settings option in the application menu.|
 
 |![change org uint](https://cloud.githubusercontent.com/assets/5302538/15249812/e79361ce-1921-11e6-88c3-3001fe70f37b.png)|
 |---|
-|If the user do click on Organisation Unit or in DHIS Server Url, the user will need autenticate to change it.|
+|If the user do click on Organization Unit or in DHIS Server Url, the user will need autenticate to change it.|
 
 |![change org uint](https://cloud.githubusercontent.com/assets/5302538/15249809/e79114c8-1921-11e6-8609-7543d921f6c1.png)|
 |---|
