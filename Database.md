@@ -7,6 +7,7 @@
 
 [Match Operation](Database#match-operation)
 
+[Scores calculation](Database#score-calculation)
 
 # Diagram  
 
@@ -145,3 +146,7 @@ QuestionRelation table:
 The 161 id_question_relation have an operation equals to 0, is a "Match" operation, and the Question 312 need be set as Yes, because the question options in QuestionOption does match.
 
 For example, if we change the selected value for a 308 Question, from 70 to 71, the "parent" question(312) will be set as NO.
+
+
+## Score calculation.
+It is explained in this **external** [link](https://github.com/EyeSeeTea/dhis-server-utils/wiki/Composite-Scores)
