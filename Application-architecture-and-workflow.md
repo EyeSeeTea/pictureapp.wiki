@@ -140,34 +140,34 @@ That service call the pushAllPendingSurveys method.
 
 * **SurveyService**: A service that looks for current Surveys to show on each tab in async manner.
 
-ALL_UNSENT_SURVEYS_ACTION:
+**ALL_UNSENT_SURVEYS_ACTION**:
 
 This service stores in session a list with all the unsent surveys.
 
 This service is used by dashboardUnsentFragment.
 
-ALL_UNCOMPLETED_SURVEYS_ACTION:
+**ALL_UNCOMPLETED_SURVEYS_ACTION**:
 
 This service stores in session a list with all the uncompleted surveys.
 
 
-ALL_SENT_SURVEYS_ACTION:
+**ALL_SENT_SURVEYS_ACTION**:
 
 This service stores in session a list with all the sent surveys.
 
 This service is used by dashboardSentFragment.
 
-REMOVE_SENT_SURVEYS_ACTION:
+**REMOVE_SENT_SURVEYS_ACTION**:
 
 This service stores in session a list with all the remove surveys.
 
-RELOAD_DASHBOARD_ACTION:
+**RELOAD_DASHBOARD_ACTION**:
 
 This service stores in session a list with all the lists used for each of the fragments.
 
 This service is used by allt the fragments.
 
-PREPARE_SURVEY_ACTION:
+**PREPARE_SURVEY_ACTION**:
 
 Prepares required data to show a survey completely (tabs and composite scores). This service stores in session the lists of composite Scores as "PREPARE_SURVEY_ACTION_COMPOSITE_SCORES", tabs for the current program as "PREPARE_SURVEY_ACTION_TABS", and all tabs as "PREPARE_ALL_TABS".
 
