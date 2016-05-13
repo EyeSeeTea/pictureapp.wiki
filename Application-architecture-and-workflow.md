@@ -1,0 +1,144 @@
+ [Short summary of the QApp components](Application-architecture-and-workflow#short-summary-of-the-qapp-components)
+
+ [Activities Diagram.](Application-architecture-and-workflow#diagram)
+
+ [User workflow.](Application-architecture-and-workflow#user-workflow)
+
+ [Background services.](Application-architecture-and-workflow#background-services)
+
+***
+
+### [Short summary of the QApp components](Application-architecture-and-workflow#short-summary-of-the-qapp-components)
+
+Activities:
+
+| Activity | Description  |
+|---|---|
+| EyeSeeTeaApplication  | Is the first activity to be launched. Init the Fabric Crashlytics, the AppSettingsBuilder, the PreferenceState, the LocationMemory, the FlowManager, and create the DB indexes. After go to dashboardActivity or loginActivity. This class extends from Dhis2Application class |
+| BaseActivity  | Contains the application menu, logout, wipedata, preparelocationlistener... |
+| DashboardActivity |This is the main aplication activity. |
+| LoginActivity  |If the user is logged-in the LoginAcitivity open a MainActivity intent. Else it waits for the user logging and open progressActivity... |
+| ProgressActivity | The progressActivity show a progessbar and control the metadata pull and the events push. |
+| SettingsActivity | This activity is used to change the ApplicationSettings  |
+| MonitorActivity| This activity is used to display the monitor webapp  |
+| SurveyActivity| This activity is used to display edit and save one survey |
+
+Fragments:
+
+| Fragment | Description  |
+|---|---|
+| DashboardSentFragment| This fragment is called "Improve" and show all the sent surveys and filters. |
+| DashboardUnsentFragment| This fragment is called "Assess" and shows all the unsent surveys. |
+
+
+Database:
+
+| File/Folder| Description  |
+|---|---|
+| iomodules.dhis,exporter| Contains the files to convert from QApp to SDK using the Visitor Pattern. |
+| iomodules.dhis.importer| Contains the files to convert from SDK to QApp using the Visitor Pattern. |
+| migrations| Contains all the DB Upgrade from the first version.  |
+| model| Contain all the QApp POJOS.  |
+| AppDatabase | Contains the last datatabase  version and name. |
+| utils| Contains the QApp utils.  |
+| utils/PopulateDB.java| Populates the Database from the csv.   |
+| utils/ReadWriteDB.java| Read and write values in the DB.  |
+| utils/Session.java | An application scoped object that stoes transversal information: User, Survey, location, ServiceValues, tabsCache, phoneMetadata. |
+| utils/LocationMemory.java| Used to get and save in sharedPreferences the coordinates for a given survey.  |
+| utils/PreferenceState.java | Contains some general variables like the maxEvents, if the location is required, the scale, if the planningtab is hide... And contains an android context. |
+| utils/SurveyAnsweredRatio.java | VO That holds the completion radio of answered/expected questions and compulsory questions ratio if exists. |
+| utils/SurveyAnsweredRatioCache.java | Cache used for calculating the ratio of completion just once. |
+
+Layout:
+
+| Folder  | Description |
+|---|---|
+| adapters  |  Contains all the application adapters (dashboard, filters, general, and survey adapters) |
+| listeners  |  Contains listeners like (SurveyLocationListener, SwipeDimissListViewTouchListener and SwipeDimissTouchListener). |
+| score  |  Contains ScoreRegister class and some utils to calculate the scores. |
+| utils  |  Contains layout utils. |
+
+Monitor:
+
+| Folder | Description |
+|---|---|
+| Monitor | It contains all the Monitorbuilder clases|
+
+Network:
+
+| Class | Description |
+|---|---|
+| PushClient | It is used to send REST push request using the API|
+| PushResult | It is used to catch the result of each push |
+| ServerApiController | Utility class that shows specific operations to check server status with the given config |
+| ServerInfo |  Minimum VO to save the latest server url + version in a pojo |
+| UnsafeOkHttpsClientFactory | Used to connect with unsafe https url|
+
+
+PhoneMetaData:
+
+| Java Class| Description |
+|---|---|
+| PhoneMetaData | It's a data class that contains the telephone imei, serial number, and number.  |
+
+
+Receivers:
+
+| Java Class| Description |
+|---|---|
+| AlarmPushReceiver | Create a background alarm and try send the completed surveys  each time period . |
+
+Utils:
+
+| Java Class| Description |
+|---|---|
+| Utils | Aplication utils. |
+| Constants| Aplication constants. |
+| ExceptionHandler | Aplication exceptions. |
+
+Other components in main/
+
+| Folder| Description |
+|---|---|
+| views | Overwrite of some views to add new funcionality or changes its functionality.  |
+
+The res folder contains all the usual android assets, resources, drawables, layouts...
+
+
+***
+
+### [Diagram](Application-architecture-and-workflow#diagram)
+![Activities Workflow](https://cloud.githubusercontent.com/assets/5302538/15236285/211451d8-18c3-11e6-80a1-62fc06d7b379.png)
+
+[image](https://cloud.githubusercontent.com/assets/5302538/15236285/211451d8-18c3-11e6-80a1-62fc06d7b379.png)
+
+***
+
+### [User workflow]((Application-architecture-and-workflow#user-workflow))
+
+[[PictureApp user workflow]]
+
+***
+
+
+### [Background services](Application-architecture-and-workflow#background-services)
+ 
+**How the service works:**
+
+The service does its operations on background.
+
+The service saves all the data in session and when is finished it, the service will send a broadcast intent with its name.
+
+All the components who are listening for that service receive that broadcast message and can work with the data stored in session..
+
+
+* **Push Service**: A service that runs pushing process for pending surveys.
+
+The service name is a concatenation of the constants SERVICE_METHOD + PENDING_SURVEYS_ACTION.
+
+That service call the pushAllPendingSurveys method.
+
+* **SurveyService**: A service that looks for current Surveys to show on each tab in async manner.
+
+* **MonitorService**: A service that looks prepares monitor data in async manner
+
