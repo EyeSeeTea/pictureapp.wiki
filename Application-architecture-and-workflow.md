@@ -159,7 +159,7 @@ This service is used by dashboardSentFragment.
 
 **REMOVE_SENT_SURVEYS_ACTION**:
 
-This service stores in session a list with all the remove surveys.
+This service remove all the surveys listed as survey to be removed.
 
 **RELOAD_DASHBOARD_ACTION**:
 
