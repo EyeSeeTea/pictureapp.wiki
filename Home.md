@@ -11,6 +11,7 @@ Malaria Case Surveillance requires a dhis 2.20 server.
 ### [1.Environment](#environment)
 ### [2.Database](#database)
 ### [3.Application workflow](#application-workflow)
+### [4.Special components](#special-components)
 
 ***
 
@@ -36,5 +37,36 @@ Malaria Case Surveillance requires a dhis 2.20 server.
 [POEditor](Environment#poeditor)
 
 [How debug](Environment#debug)
+
+
+***
+
+## [[Database]]:
+
+[Diagram](Database#Diagram)
+
+[Explanation](Database#explanation)
+
+[Parent-Child operation](Database#parent-child-operation)
+
+[Match Operation](Database#match-operation)
+
+***
+
+## [[Application architecture and workflow]]:
+
+ [Short summary of the QApp components](Application-architecture-and-workflow#short-summary-of-the-qapp-components)
+
+ [Activities Diagram.](Application-architecture-and-workflow#diagram)
+
+ [User workflow.](Application-architecture-and-workflow#user-workflow)
+
+ [Background services.](Application-architecture-and-workflow#background-services)
+
+
+***
+
+## [[Special components]]:
+ 
 
 ***
