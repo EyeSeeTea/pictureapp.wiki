@@ -108,9 +108,9 @@ The res folder contains all the usual android assets, resources, drawables, layo
 ***
 
 ### [Diagram](Application-architecture-and-workflow#diagram)
-![Activities Workflow](https://cloud.githubusercontent.com/assets/5302538/15236285/211451d8-18c3-11e6-80a1-62fc06d7b379.png)
+![Activities Workflow](https://cloud.githubusercontent.com/assets/5302538/15249789/d0cbdb38-1921-11e6-9207-56251d10076d.png)
 
-[image](https://cloud.githubusercontent.com/assets/5302538/15236285/211451d8-18c3-11e6-80a1-62fc06d7b379.png)
+[image](https://cloud.githubusercontent.com/assets/5302538/15249789/d0cbdb38-1921-11e6-9207-56251d10076d.png)
 
 ***
 
