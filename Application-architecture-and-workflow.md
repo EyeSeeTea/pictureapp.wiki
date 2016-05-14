@@ -14,12 +14,13 @@ Activities:
 
 | Activity | Description  |
 |---|---|
-| EyeSeeTeaApplication  | Is the first activity to be launched. Init the Fabric Crashlytics, the AppSettingsBuilder, the PreferenceState, the LocationMemory, the FlowManager, and create the DB indexes. After go to dashboardActivity or loginActivity. This class extends from Dhis2Application class |
-| BaseActivity  | Contains the application menu, logout, wipedata, preparelocationlistener... |
+| EyeSeeTeaApplication  | Is the first activity to be launched. It starts the Fabric Crashlytics, the AppSettingsBuilder, the PreferenceState, the LocationMemory, the FlowManager, and create the DB indexes. After go to dashboardActivity or loginActivity. This class extends from Dhis2Application class |
+| BaseActivity  | It contains the application menu, logout, wipedata, preparelocationlistener... |
 | DashboardActivity |This is the main aplication activity. |
-| LoginActivity  |If the user is logged-in the LoginAcitivity open a MainActivity intent. Else it waits for the user logging and open progressActivity... |
-| ProgressActivity | The progressActivity show a progessbar and control the metadata pull and the events push. |
-| SettingsActivity | This activity is used to change the ApplicationSettings  |
+| LoginActivity  |This class is used to check if the user is logged-in before open the DashboardActivity.
+And if the user is not logged, It need sing-in and pull the metadata. |
+| ProgressActivity |  The progressActivity is a progessbar of a pull/push actions. |
+| SettingsActivity | This activity is used to change the Application Settings  |
 | MonitorActivity| This activity is used to display the monitor webapp  |
 | SurveyActivity| This activity is used to display edit and save one survey |
 
@@ -27,8 +28,8 @@ Fragments:
 
 | Fragment | Description  |
 |---|---|
-| DashboardSentFragment| This fragment is called "Improve" and show all the sent surveys and filters. |
-| DashboardUnsentFragment| This fragment is called "Assess" and shows all the unsent surveys. |
+| DashboardSentFragment| This fragment is called "Improve" in QApp hnqis, and show all the sent surveys and filters. |
+| DashboardUnsentFragment| This fragment is called "Assess" in QApp hnqis, and shows all the unsent surveys. |
 
 
 Database:
@@ -37,7 +38,7 @@ Database:
 |---|---|
 | iomodules.dhis,exporter| Contains the files to convert from Malaria Case Surveillance to SDK using the Visitor Pattern. |
 | iomodules.dhis.importer| Contains the files to convert from SDK to Malaria Case Surveillance using the Visitor Pattern. |
-| migrations| Contains all the DB Upgrade from the first version.  |
+| migrations| Contains all the DB migrations from the first version.  |
 | model| Contain all the Malaria Case Surveillance POJOS.  |
 | AppDatabase | Contains the last datatabase  version and name. |
 | utils| Contains the Malaria Case Surveillance utils.  |
@@ -53,7 +54,7 @@ Layout:
 
 | Folder  | Description |
 |---|---|
-| adapters  |  Contains all the application adapters (dashboard, filters, general, and survey adapters) |
+| adapters  |  Contains all the application adapters (dashboard, filters, general, and survey adapters). |
 | listeners  |  Contains listeners like (SurveyLocationListener, SwipeDimissListViewTouchListener and SwipeDimissTouchListener). |
 | score  |  Contains ScoreRegister class and some utils to calculate the scores. |
 | utils  |  Contains layout utils. |
@@ -62,17 +63,17 @@ Monitor:
 
 | Folder | Description |
 |---|---|
-| Monitor | It contains all the Monitorbuilder clases|
+| Monitor | It contains all the Monitorbuilder clases.|
 
 Network:
 
 | Class | Description |
 |---|---|
-| PushClient | It is used to send REST push request using the API|
-| PushResult | It is used to catch the result of each push |
-| ServerApiController | Utility class that shows specific operations to check server status with the given config |
-| ServerInfo |  Minimum VO to save the latest server url + version in a pojo |
-| UnsafeOkHttpsClientFactory | Used to connect with unsafe https url|
+| PushClient | It is used to send REST push request using the API.|
+| PushResult | It is used to catch the result of each push. |
+| ServerApiController | Utility class that shows specific operations to check server status with the given config. |
+| ServerInfo |  Minimum VO to save the latest server url + version in a pojo. |
+| UnsafeOkHttpsClientFactory | Used to connect with unsafe https url.|
 
 
 PhoneMetaData:
@@ -86,7 +87,7 @@ Receivers:
 
 | Java Class| Description |
 |---|---|
-| AlarmPushReceiver | Create a background alarm and try send the completed surveys  each time period . |
+| AlarmPushReceiver | Create a background alarm and try send the completed surveys  each time period. |
 
 Utils:
 
@@ -101,6 +102,7 @@ Other components in main/
 | Folder| Description |
 |---|---|
 | views | Overwrite of some views to add new funcionality or changes its functionality.  |
+| views.UncheckeableRadioButton | Is a special RadioButton, this radiobutton can change a selected button to a unchecked button.  |
 
 Special Components in Malaria Case Surveillance:
 
