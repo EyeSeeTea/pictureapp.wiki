@@ -176,13 +176,14 @@ This service remove all the surveys listed as survey to be removed.
 
 **RELOAD_DASHBOARD_ACTION**:
 
-This service stores in session a list with all the lists used for each of the fragments.
+This service stores in session  all the lists used for each of the fragments. 
 
 This service is used by allt the fragments.
 
 **PREPARE_SURVEY_ACTION**:
 
-Prepares required data to show a survey completely (tabs and composite scores). This service stores in session the lists of composite Scores as "PREPARE_SURVEY_ACTION_COMPOSITE_SCORES", tabs for the current program as "PREPARE_SURVEY_ACTION_TABS".
+Prepares required data to show a survey completely (tabs and composite scores). 
+This service stores in session the lists of composite Scores as "PREPARE_SURVEY_ACTION_COMPOSITE_SCORES", tabs for the current program as "PREPARE_SURVEY_ACTION_TABS".
 
 This service is used by SurveyFragment.
 
