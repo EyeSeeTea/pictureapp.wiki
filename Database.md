@@ -72,7 +72,8 @@ Match table:
 | 3  | 3  |
 | 4  | 4  |
 
-We can find the type of operation and the Question child(in this case) in the 
+The "operation"  column say the type of operation and the Question child(in this case) in the QuestionRelation table.
+
 QuestionRelation table:
 
 | id_question_relation | id_question  | operation |
@@ -119,7 +120,7 @@ We can look groups of two questions/options for one match in the example Questio
 
 For each group of id_match: 
 
-If the questions options selected are the same as the Options saved in QuestionOption... Is a match..
+If the questions options selected are the same as the Options saved in QuestionOption... It is a match..
 
 For example, if we select the option 70 for the Question 308 and the Option 52 for the Question 310. 
 
