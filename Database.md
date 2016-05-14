@@ -58,8 +58,10 @@ For the given table QuestionOption:
 | 3  | 96  | 1  | 3  |
 | 4  | 96  | 1  | 4  |
 
-When the user select the 96 id_option(in this example is "yes") for the 1 id_question the application search all the id_match for that coincidence.
-The id_match is a reference of the Match table, and in the Match table we have the id_question_relation.
+When the user select the 96 id_option(in this example is "yes") for the 1 id_question, the application will search all the "id_match"  for that coincidence. 
+
+The id_match is a reference of the "Match" table.
+In the Match table we have the id_question_relation as foreing key.
 
 Match table:
 
