@@ -29,10 +29,10 @@
 |OrgUnitLevel|This table stores the org unit level id and name.|
 |OrgUnitProgramRelation|This table stores the relations between organisation units and programs, and its productivity.|
 |Program|This table stores the program uid and the program name.|
-|TabGroup|This table stores the tabgroups(One tabgroup is a group of tabs), and its related program.|
-|Tab|This table stores the name, order pos, type, and related tabgroup.|
-|Header|This table stores header, short_name, name, order pos, and the related tab.|
-|Question|This table stores the questions, the order form_name used to display the question, the order_pos to know the order position for each tab, the related composite score, a possible question parent, the header, the answer, the output(it is the type of question), the row used in eds, the column used in eds, and the numerator and denominator used in the composite score calculation.|
+|TabGroup|This table stores the tabgroups, and its related program. One tabgroup is a group of tabs|
+|Tab|This table stores the name, order pos, type, and related tabgroup. One tab is a group of headers|
+|Header|This table stores header, short_name, name, order pos, and the related tab. One header is a group  of questions|
+|Question|This table stores the questions, the order form_name (used to display the question), the order_pos (to know the order position for each tab), the related composite score, a possible question parent, the header, the answer, the output (it is the type of question), the row used in eds, the column used in eds, and the numerator and denominator used in the composite score calculation.|
 |CompositeScore|This table stores the Composite Scores, the Composite Scores  can be parents, and they are used to group the questions and know the grouped questions scores.|
 |Answer|This table stores the type of answers.|
 |Value|This table stores the survey answered values, and save the related question, related survey, related option, and the uploaded date to know when the value was changed.|
