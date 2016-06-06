@@ -103,8 +103,6 @@ Other components in main/
 | views | Overwrite of some views to add new funcionality or changes its functionality.  |
 | views.UncheckeableRadioButton | Is a special RadioButton, this radiobutton can change a selected button to a unchecked button.  |
 
-Special Components in Malaria Case Surveillance:
-
 | file| Description |
 |---|---|
 | views.AutoCompleteEditTextPreference.java | This class is used to overwritte the EditPreference to include a autocomplete function. |
@@ -116,6 +114,9 @@ Special Components in Malaria Case Surveillance:
 The res folder contains all the usual android assets, resources, drawables, layouts...
 
 
+###  [Special Components](Application-architecture-and-workflow#short-summary-of-the-malaria-case-surveillance-components)
+
+Special Components in Malaria Case Surveillance:
 
 ***
 
