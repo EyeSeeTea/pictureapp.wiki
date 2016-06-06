@@ -114,10 +114,17 @@ Other components in main/
 The res folder contains all the usual android assets, resources, drawables, layouts...
 
 
-###  [Special Components](Application-architecture-and-workflow#short-summary-of-the-malaria-case-surveillance-components)
+###  [Special Components](Application-architecture-and-workflow#special-components)
 
-Special Components in Malaria Case Surveillance:
+"Malaria Case Surveillace" have some special components. 
+These special components are created by DynamicTabAdapter class.
 
+| Type| Description |
+|---|---|
+| IMAGES 2, 4, or 6  | This type shows a table with two columns by row and one image inside each column. |
+| IMAGES 5 | This type shows a table with two rows like Images 4, and a bottom row with only one image. |
+| IMAGES_3 | This type shows a table with three rows and one image inside each row. |
+| PHONE | This type is a numeric user input. This component filters the user input to allow only a valid phone number or null number.|
 ***
 
 ### [Diagram](Application-architecture-and-workflow#diagram)
