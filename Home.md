@@ -58,10 +58,12 @@ Malaria Case Surveillance requires a dhis 2.20 server.
 
  [Short summary of the QApp components](Application-architecture-and-workflow#short-summary-of-the-qapp-components)
 
- [Activities Diagram.](Application-architecture-and-workflow#diagram)
+ [Special Components](Application-architecture-and-workflow#special-components)
 
- [User workflow.](Application-architecture-and-workflow#user-workflow)
+ [Activities Diagram](Application-architecture-and-workflow#diagram)
 
- [Background services.](Application-architecture-and-workflow#background-services)
+ [User workflow](Application-architecture-and-workflow#user-workflow)
+
+ [Background services](Application-architecture-and-workflow#background-services)
 
 ***
