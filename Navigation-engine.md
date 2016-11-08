@@ -179,6 +179,21 @@ The engine annotate all the especial questions and controls when shown or hidden
 |ReminderStatusChecker|Checker that helps to decide if a node is visible or not according to the current survey values. This policy will be attached to those nodes with a Reminder relationship.|
 |WarningStatusChecker|Checker that helps to decide if a node is visible or not according to the current survey values. This policy will be attached to those nodes with a Reminder relationship.|
 
+### Navigation Engine order
+
+The graph path starts from a questionRoot, the first level is a group of questions without parent ordered by order field. The questionRoot is the lowest question.
+
+
+The following questionNode for a questionNode is chosen in this order:
+
+First, the children. If the questionNode have children (if the combination of question+option exists with "parent-child" operation, its have children), the next question node is, the questionNode child with the lowest order.
+
+The exception of this is in the questionRoot questionNode because the questionRoot  haven't parents.
+
+Second, the sibling, if the questionNode have more questionNodes in the same level (same parent, or without parent in the first level), the sibling is the questionNode  with the lowest order starting from the actual questionNode order). 
+
+When the questionNode don't have more siblings or children, the selected path into the graph is finished.
+
 
 ### Navigation Engine workflow
 
@@ -216,7 +231,7 @@ next()
 returns the next sibling, if is not enabled move to the next(null) recursively.
 
 
-NavigationController methods :
+NavigationController methods (Controlled by DynamicTabAdapter) :
 The questionController have isMovingToForward, rootNode, visited list, nonVisibleNode currentTotal and currentPosition variables.
 
 currentTotal is the total of the question total field in the database. Is used for pagination, and it could be change when the user moves between the nodes.
@@ -236,6 +251,7 @@ find the previous question from the questionNodes.
 QuestionNode findNext(Option)
 find the next questionNodes from given option(or null) and returns a children questionNode if exists, or a sibling node if exists.
 
+The follow JavaDoc contains more information
 
 ### Navigation Engine Javadoc
 
