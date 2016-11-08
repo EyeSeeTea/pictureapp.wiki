@@ -141,6 +141,15 @@ QUESTION_LABEL Only displays the image and text.
 
 ###   [ Kinds of tabs ](Navigation-engine#kinds-of-tabs)
 
+Currently the questions are grouped by tab and each tab represents a page or screen.
+
+In the database the questions are grouped by headers, which are grouped by tabs.
+
+Currently we use two types of tab, TAB_DYNAMIC_AUTOMATIC_TAB that is used to represent a single question, and TAB_MULTI_QUESTION that will represent all the questions within the same tab.
+
+A page with many questions will contain many questions with the same header and same tab, being the tab of the type TAB_MULTI_QUESTION. Its parent layout have scroll.
+
+The pages with only One question occupying the entire screen should be a TAB_DYNAMIC_AUTOMATIC_TAB.  Its parent layout haven't scroll.
 
 ***
 
