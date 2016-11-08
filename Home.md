@@ -56,6 +56,8 @@ Malaria Case Surveillance requires a dhis 2.20 server.
 
 ## [[Application architecture and workflow]]:
 
+ [Navigation Engine](Application-architecture-and-workflow#short-summary-of-the-qapp-components)
+
  [Short summary of the QApp components](Application-architecture-and-workflow#short-summary-of-the-qapp-components)
 
  [Special Components](Application-architecture-and-workflow#special-components)
@@ -65,5 +67,16 @@ Malaria Case Surveillance requires a dhis 2.20 server.
  [User workflow](Application-architecture-and-workflow#user-workflow)
 
  [Background services](Application-architecture-and-workflow#background-services)
+
+***
+
+
+## [[Navigation engine]]:
+
+ [ Kinds of questions and relations ](Navigation-engine#kinds-of-questions-and-relations)
+
+ [ Kinds of tabs ](Navigation-engine#kinds-of-tabs)
+
+ [Navigation engine](Navigation-engine#navigation-engine)
 
 ***
