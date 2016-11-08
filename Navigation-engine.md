@@ -61,7 +61,7 @@ QuestionRelation table:
 
 Question 1 with option 1 activates option 2 of type counter.
 
-We have an example of this in the question Invalid, and it is explained with the commented diagram of the initial csv of myanmar. [ Myanmar initial diagram ](Navigation-engine#myanmar-initial-diagram)
+We have an example of this in the question Invalid, and it is explained with the commented diagram of the initial csv of myanmar. [Myanmar initial diagram](Navigation-engine#myanmar-initial-diagram)
 
 ### Reminder
 
@@ -121,7 +121,7 @@ This is a example from real laos csv
 
 The question id 4 is age question, if you enter a value between 10 and 20, it will show the question warning id 8 that we found in the QuestionRelation.
 
-###  [ Kinds of question output](Navigation-engine#kinds-of-question-output)
+###  [Kinds of question output](Navigation-engine#kinds-of-question-output)
 
 
 |Name |Description|
@@ -154,7 +154,7 @@ The question id 4 is age question, if you enter a value between 10 and 20, it wi
 
 ***
 
-###   [ Myanmar initial diagram ](Navigation-engine#myanmar-initial-diagram)
+###   [Myanmar initial diagram](Navigation-engine#myanmar-initial-diagram)
 
 ![myanmar initial diagram](https://cloud.githubusercontent.com/assets/5302538/20109711/956cb42a-a5e1-11e6-854a-5d28684f87e0.png)
 
@@ -163,7 +163,7 @@ The question id 4 is age question, if you enter a value between 10 and 20, it wi
 
 ***
 
-###   [ Kinds of tabs ](Navigation-engine#kinds-of-tabs)
+###   [Kinds of tabs](Navigation-engine#kinds-of-tabs)
 
 Currently the questions are grouped by tab and each tab represents a page or screen.
 
