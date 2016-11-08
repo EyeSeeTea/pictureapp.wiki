@@ -137,6 +137,9 @@ QUESTION_LABEL Only displays the image and text.
 
 ![myanmar initial diagram](https://cloud.githubusercontent.com/assets/5302538/20109711/956cb42a-a5e1-11e6-854a-5d28684f87e0.png)
 
+[or download html and image as zip](https://github.com/EyeSeeTea/pictureapp/files/578895/Myanmar_example.zip)
+
+
 ***
 
 ###   [ Kinds of tabs ](Navigation-engine#kinds-of-tabs)
