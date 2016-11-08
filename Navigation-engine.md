@@ -32,6 +32,37 @@ New kinds of questions:
 |Warnings| Warning type relationships alert the user from a wrong option and prevent the user from moving forward, and minValue and maxValue are limited in the QuestionThresholds table.|
 |Counters| The counter type relationships are questions that count the number of times the user selects them, exits the possibility of going back without counting the pulsation and can only be advanced if the limit is exceeded. They are limited by the factor field, if this is 0 the limit is infinite.|
 
+How create these relations
+
+- Counter:
+They are built with the following relationships:
+
+QuestionOption table:
+
+|Id_question |id_option |id_match |
+|:-:|:-:|:-:|
+|1|1|1| 
+
+Match table:
+
+|id_match |id_question_relation |
+|:-:|:-:|
+|1|1|
+
+QuestionRelation table:
+
+|id_question_relation |operation  |id_question|
+|:-:|:-:|:-:|
+|1|1|2|
+
+Question 1 with option 1 activates option 2 of type counter.
+We have an example of this in the question Invalid, and it is explained with the commented diagram of the initial csv of myanmar. [ Myanmar initial diagram ](Navigation-engine#myanmar-initial-diagram)
+
+***
+
+###   [ Myanmar initial diagram ](Navigation-engine#myanmar-initial-diagram)
+
+![myanmar initial diagram](https://cloud.githubusercontent.com/assets/5302538/20085530/f128b19c-a569-11e6-8cf5-4bd1b33cbe77.png)
 
 ***
 
