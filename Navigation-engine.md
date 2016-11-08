@@ -173,6 +173,8 @@ The engine annotate all the especial questions and controls when shown or hidden
 
 ![](https://cloud.githubusercontent.com/assets/5302538/20085444/33ea935c-a569-11e6-8770-87386bd61376.png)
 
+(graph generated with Code iris)
+
 |Class |Description |
 |:-:|:-:|
 |DynamicTabAdapter|The DynamicTabAdapter controls the navigation engine using the navigationController.|
@@ -268,8 +270,9 @@ The follow JavaDoc contains more information
 
 ### Navigation Engine Uml 
 
-(graph generated with simpleUML)
 
 ![](https://cloud.githubusercontent.com/assets/5302538/20085437/2c6e62a2-a569-11e6-9842-703d68cf0600.png)
+
+(graph generated with simpleUML)
 
 ***
