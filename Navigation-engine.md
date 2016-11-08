@@ -149,18 +149,9 @@ The question id 4 is age question, if you enter a value between 10 and 20, it wi
 |IMAGE_3_NO_DATAELEMENT | It is the same of IMAGES_3 but without dataelement|
 |HIDDEN | It is a hidden question, their value depending of the matcher question option|
 |SWITCH_BUTTON | Its a switch button with two options. One of the two options should be the default option. The default option is a optionAttribute attribute|  
-|QUESTION_LABEL |  It is a question without dataelement, and without options. The question is represented by its image and its  Form name |   
+|QUESTION_LABEL |  It is a question without dataelement, and without options. The question is represented by its image and its  Form name |    
 
-We mainly have two types of question output. 
-Questions with options, and questions without options.
-The new especial output (at this moment not merged)
-IMAGE_3_NO_DATAELEMENT: this question is an image_3 but without dataElement. 
-And we use it together with HIDDEN questions.
 
-The Hidden questions are not displayed. But its value is saved. The value is switched depending on the match or not match (depending on the no_datament). More info of match relation in the Q6 example inside of the [ Myanmar initial diagram ](Navigation-engine#myanmar-initial-diagram) and in [database section](https://github.com/EyeSeeTea/pictureapp/wiki/Database#match-operation)
- 
-QUESTION_LABEL Only displays the image and text.
- 
 ***
 
 ###   [ Myanmar initial diagram ](Navigation-engine#myanmar-initial-diagram)
