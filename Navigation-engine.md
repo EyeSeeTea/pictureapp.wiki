@@ -155,5 +155,18 @@ The pages with only One question occupying the entire screen should be a TAB_DYN
 
 ###   [Navigation engine](Navigation-engine#navigation-engine)
 
+### Navigation Engine Javadoc
+
+ [Navigation Engine Javadoc](https://github.com/EyeSeeTea/pictureapp/files/577223/navigationbuilder.zip)
+
+### Navigation Engine Uml 
+
+![](https://cloud.githubusercontent.com/assets/5302538/20085437/2c6e62a2-a569-11e6-9842-703d68cf0600.png)
+
+### Navigation Engine workflow
+
+![](https://cloud.githubusercontent.com/assets/5302538/20085444/33ea935c-a569-11e6-8770-87386bd61376.png)
+
+
 
 ***
