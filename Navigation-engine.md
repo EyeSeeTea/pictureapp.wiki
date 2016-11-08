@@ -155,6 +155,69 @@ The pages with only One question occupying the entire screen should be a TAB_DYN
 
 ###   [Navigation engine](Navigation-engine#navigation-engine)
 
+### What is the navigation engine?
+
+Is a engine used to navigates a graph constructed by question nodes.
+
+The engine constructs a graph starting from questions and builds all the connections between the questions.
+It which links the questions to each other according to or according to their order (which determines their siblings) and their parent-child relationships.
+
+Its function is to allow us to navigate from an node to the next or the previous node.
+
+The engine annotate all the especial questions and controls when shown or hidden this nodes.
+
+### How works
+
+
+|Class |Description |
+|:-:|:-:|
+|DynamicTabAdapter|The DynamicTabAdapter controls the navigation engine using the navigationController.|
+|NavigationController|Controller in charge of moving next, previous according to the answers and state of questions. |
+|QuestionCounter|POJO that represents a counter question, is never shown but its value is increased with every repetition of a given question + option.|
+|QuestionNode|POJO that represents a node in the graph that tells where to go next or back|
+|StatusChecker|Base class that helps a QuestionNode to decide whether isEnabled (visitable) or can be seen during a previous/review action.|
+|ReminderStatusChecker|Checker that helps to decide if a node is visible or not according to the current survey values. This policy will be attached to those nodes with a Reminder relationship.|
+|WarningStatusChecker|Checker that helps to decide if a node is visible or not according to the current survey values. This policy will be attached to those nodes with a Reminder relationship.|
+
+
+### Navigation Engine workflow
+
+![](https://cloud.githubusercontent.com/assets/5302538/20085444/33ea935c-a569-11e6-8770-87386bd61376.png)
+
+When a survey fragment starts, the DynamicTabAdapter creates the navigationController using the NavigationBuilder buildController method.
+   
+The navigationBuilder is in charge of constructing the graph, starting from a questionRoot that is the lowest order question without parents.
+
+Starting from the questionRoot creates all the questionNodes executing buildNode() method,
+
+That method:
+Annotates all the warnings in a map.
+Subscribes all the question nodes who have warnings
+Builds the children recursively.
+Builds the siblings recursively
+Builds the counters
+
+
+- QuestionNode
+The QuestionNode constructor builds the status checker and save the StatusChecker for a normal questions, the WarningStatusChecker for the warning questions, and the ReminderStatusChecker for the reminders. 
+
+The QuestionNode have some private variables: question(the node question), warnings(list of associated warnings), counters(list of associated warnings), statuschecker, navigation list (children questions, next).
+
+Question node have parentNode, sibling, and previousSibling too.
+
+
+Relevant methods:
+previous()
+returns find the previousSibling enabled recursively, or the parent if don't have previous sibling or the previous siblings are not enabled.
+
+next(Option)
+returns the next questionNode active, searching first by question+option(child) and later the nextBySibling
+next()
+returns the next sibling, if is not enabled move to the next(null) recursively.
+
+
+
+
 ### Navigation Engine Javadoc
 
  [Navigation Engine Javadoc](https://github.com/EyeSeeTea/pictureapp/files/577223/navigationbuilder.zip)
@@ -162,11 +225,5 @@ The pages with only One question occupying the entire screen should be a TAB_DYN
 ### Navigation Engine Uml 
 
 ![](https://cloud.githubusercontent.com/assets/5302538/20085437/2c6e62a2-a569-11e6-9842-703d68cf0600.png)
-
-### Navigation Engine workflow
-
-![](https://cloud.githubusercontent.com/assets/5302538/20085444/33ea935c-a569-11e6-8770-87386bd61376.png)
-
-
 
 ***
