@@ -1,7 +1,9 @@
  [Kinds of questions and relations](Navigation-engine#kinds-of-questions-and-relations)
 
- [ Kinds of tabs ](Navigation-engine#kinds-of-tabs)
+ [Kinds of tabs](Navigation-engine#kinds-of-tabs)
 
+ [Kinds of question output](Navigation-engine#kinds-of-question-output)
+ 
  [Navigation engine](Navigation-engine#navigation-engine)
 
 
@@ -118,8 +120,36 @@ QuestionRelation table:
 This is a example from real laos csv
 
 The question id 4 is age question, if you enter a value between 10 and 20, it will show the question warning id 8 that we found in the QuestionRelation.
- 
-### Specials Question Output:
+
+###  [ Kinds of question output](Navigation-engine#kinds-of-question-output)
+
+
+|Name |Description|
+|:-:|:-:|
+|DROPDOWN_LIST | It is a dropdown controlled by a spinner. Require options|
+|INT | It is a numeric input controlled by an editext|
+|LONG_TEXT | It is a text edittext input controlled by an editext|
+|SHORT_TEXT | It is a text input controlled by an editext|
+|DATE |  It is not implemented|
+|POSITIVE_INT|  It is a positive numeric input controlled by an editext|
+|NO_ANSWER |  It is a question without answer(not used?)|
+|RADIO_GROUP_HORIZONTAL | It is not implemented|
+|RADIO_GROUP_VERTICAL | It is not implemented|
+|DROPDOWN_LIST_DISABLED | It is not implemented|
+|IMAGES_2 | It is a question with two options represented as images in w horizontal row|
+|IMAGES_4 | It is a question with four options represented as images in two rows|
+|IMAGES_6 | it is a question with six options represented as images in three rows|
+|PHONE | It is a numeric input controlled by an editext, it use the phonemask to filter the numbers|
+|IMAGES_3 | It is a question with three options represented in vertical as images|  
+|IMAGES_5 | It is a question with five options represented as images, two in the first row, two in the second row, and one in the last row|
+|COUNTER | It is type of question used  as counter. its needs three options, the first is the Text, the second is the counter button text, and the third is the incorrect button text | 
+|WARNING | It is type of question used as warning when some value was wrong. Needs two buttons, the first contains the text and the second contains the option text|
+|REMINDER | It is type of question used as reminder when some value was selected. Needs two buttons, the first contains the text and the second contains the option text|
+|DROPDOWN_OU_LIST |  It is a dropdown controlled by a spinner. The options will be populated from the sdk organisation units|  
+|IMAGE_3_NO_DATAELEMENT | It is the same of IMAGES_3 but without dataelement|
+|HIDDEN | It is a hidden question, their value depending of the matcher question option|
+|SWITCH_BUTTON | Its a switch button with two options. One of the two options should be the default option. The default option is a optionAttribute attribute|  
+|QUESTION_LABEL |  It is a question without dataelement, and without options. The question is represented by its image and its  Form name |   
 
 We mainly have two types of question output. 
 Questions with options, and questions without options.
@@ -130,7 +160,7 @@ And we use it together with HIDDEN questions.
 The Hidden questions are not displayed. But its value is saved. The value is switched depending on the match or not match (depending on the no_datament). More info of match relation in the Q6 example inside of the [ Myanmar initial diagram ](Navigation-engine#myanmar-initial-diagram) and in [database section](https://github.com/EyeSeeTea/pictureapp/wiki/Database#match-operation)
  
 QUESTION_LABEL Only displays the image and text.
-
+ 
 ***
 
 ###   [ Myanmar initial diagram ](Navigation-engine#myanmar-initial-diagram)
