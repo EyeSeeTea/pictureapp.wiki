@@ -135,7 +135,7 @@ QUESTION_LABEL Only displays the image and text.
 
 ###   [ Myanmar initial diagram ](Navigation-engine#myanmar-initial-diagram)
 
-![myanmar initial diagram](https://cloud.githubusercontent.com/assets/5302538/20085530/f128b19c-a569-11e6-8cf5-4bd1b33cbe77.png)
+![myanmar initial diagram](https://cloud.githubusercontent.com/assets/5302538/20109711/956cb42a-a5e1-11e6-854a-5d28684f87e0.png)
 
 ***
 
