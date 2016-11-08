@@ -24,6 +24,8 @@ The Parent-child relationships are explained in [database section](https://githu
 
 Do not confuse with the "id_parent" field of the questions that are not being used.
 
+And remember, the options for a question are related from the answer table. The questionOptions table is only used for the question relations.
+
 ### New kinds of questions:
 
 |Name|Description   |
@@ -89,6 +91,45 @@ The id question 1 and option 1 activates the question id 2 type (4, type reminde
 Note: The reminder should be the next question in the navigation flow, for example could be a child of Q1 and O1, or a question with higher order position.
 
 
+### Warning
+
+The warning option is a bit different. The warning relation is created in the QuestionThresholds table, and create a limit between the minValue and the maxValue for a QuestionThresholds id_question.
+The id_question in question_relation is the Warning question.
+
+QuestionThresholds table:
+
+|id_question_relation |id_question |id_match |minValue |maxValue |
+|:-:|:-:|:-:|:-:|:-:|
+|1|4|1|10|20|
+
+
+Match table:
+
+|id_match |id_question_relation |
+|:-:|:-:|
+|1|1|
+
+QuestionRelation table:
+
+|id_question_relation |operation  |id_question|
+|:-:|:-:|:-:|
+|1|8|3|
+ 
+This is a example from real laos csv
+
+The question id 4 is age question, if you enter a value between 10 and 20, it will show the question warning id 8 that we found in the QuestionRelation.
+ 
+### Specials Question Output:
+
+We mainly have two types of question output. 
+Questions with options, and questions without options.
+The new especial output (at this moment not merged)
+IMAGE_3_NO_DATAELEMENT: this question is an image_3 but without dataElement. 
+And we use it together with HIDDEN questions.
+
+The Hidden questions are not displayed. But its value is saved. The value is switched depending on the match or not match (depending on the no_datament). More info of match relation in the Q6 example inside of the [ Myanmar initial diagram ](Navigation-engine#myanmar-initial-diagram) and in [database section](https://github.com/EyeSeeTea/pictureapp/wiki/Database#match-operation)
+ 
+QUESTION_LABEL Only displays the image and text.
 
 ***
 
