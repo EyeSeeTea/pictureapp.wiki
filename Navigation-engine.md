@@ -16,7 +16,7 @@ Since it takes a long time in clean and build it may be better to disable it for
 
 - In reference to the application: It is necessary to delete the database and restart the application to update the database from the csv.
 
-We have several types of special questions that are identified by the operation of your questionRelation, are: Reminders, warnings, counters.
+We have several types of special questions that are identified by the operation of your QuestionRelation, are: Reminders, warnings, counters.
 
 In addition there are two types of parent-child relationship with the same type of operation (1). They are the parent child relationships within the same header within a multiquestion tab, that is invisible to the navigation enigne, and parent-child relationships between questions that the navigation enigne uses.
 
@@ -24,7 +24,7 @@ The Parent-child relationships are explained in [database section](https://githu
 
 Do not confuse with the "id_parent" field of the questions that are not being used.
 
-And remember, the options for a question are related from the answer table. The questionOptions table is only used for the question relations.
+And remember, the options for a question are related from the answer table. The QuestionOptions table is only used for the question relations.
 
 ### New kinds of questions:
 
@@ -190,7 +190,7 @@ First, the children. If the questionNode have children (if the combination of qu
 
 The exception of this is in the questionRoot questionNode because the questionRoot  haven't parents.
 
-Second, the sibling, if the questionNode have more questionNodes in the same level (same parent, or without parent in the first level), the sibling is the questionNode  with the lowest order starting from the actual questionNode order). 
+Second, the sibling, if the questionNode have more QuestionNodes in the same level (same parent, or without parent in the first level), the sibling is the questionNode  with the lowest order starting from the actual questionNode order). 
 
 When the questionNode don't have more siblings or children, the selected path into the graph is finished.
 
@@ -199,11 +199,13 @@ When the questionNode don't have more siblings or children, the selected path in
 
 ![](https://cloud.githubusercontent.com/assets/5302538/20085444/33ea935c-a569-11e6-8770-87386bd61376.png)
 
-When a survey fragment starts, the DynamicTabAdapter creates the navigationController using the NavigationBuilder buildController method.
+When a survey fragment starts, the DynamicTabAdapter creates the NavigationController using the NavigationBuilder buildController method.
    
-The navigationBuilder is in charge of constructing the graph, starting from a questionRoot that is the lowest order question without parents.
+- NavigationBuilder
 
-Starting from the questionRoot creates all the questionNodes executing buildNode() method,
+The NavigationBuilder is in charge of constructing the graph, starting from a questionRoot that is the lowest order question without parents.
+
+Starting from the questionRoot creates all the QuestionNodes executing buildNode() method,
 
 That method:
 Annotates all the warnings in a map.
@@ -214,9 +216,10 @@ Builds the counters
 
 
 - QuestionNode
+
 The QuestionNode constructor builds the status checker and save the StatusChecker for a normal questions, the WarningStatusChecker for the warning questions, and the ReminderStatusChecker for the reminders. 
 
-The QuestionNode have some private variables: question(the node question), warnings(list of associated warnings), counters(list of associated warnings), statuschecker, navigation list (children questions, next).
+The QuestionNode have some private variables: question(the node question), warnings(list of associated warnings), counters(list of associated warnings), StatusChecker, navigation list (children questions, next).
 
 Question node have parentNode, sibling, and previousSibling too.
 
@@ -230,15 +233,19 @@ returns the next questionNode active, searching first by question+option(child) 
 next()
 returns the next sibling, if is not enabled move to the next(null) recursively.
 
+- NavigationController
+
+After the navigationController was created by the NavigationBuilder, is the DynamicTabAdapter the in charged of  the navigationController.
+The navigationController looks into the questionNodes for find the next QuestionNode or the previous questionNode, or for knows the type of QuestioNode (warning, reminder, counter...) or other information like the StatusChecker.
 
 NavigationController methods (Controlled by DynamicTabAdapter) :
-The questionController have isMovingToForward, rootNode, visited list, nonVisibleNode currentTotal and currentPosition variables.
+The NavigationController have isMovingToForward, rootNode, visited list, nonVisibleNode currentTotal and currentPosition variables.
 
 currentTotal is the total of the question total field in the database. Is used for pagination, and it could be change when the user moves between the nodes.
 
 currentPosition is actual position of the navigation.
 
-isMovingToForward  its a flag used to prevent a multiple click of the user in the same option (this could skipe some questions)
+isMovingToForward  its a flag used to prevent a multiple click of the user in the same option (this could skip some questions)
 
 nonVisibleNode A reference to a node that is shown it wont be shown up in previous movement such as Warnings
 
@@ -246,10 +253,24 @@ rootNode Points to the first question. Its used to move to the init.
 
 
 Question previous()
-find the previous question from the questionNodes.
+find the previous question from the QuestionNodes.
 
 QuestionNode findNext(Option)
-find the next questionNodes from given option(or null) and returns a children questionNode if exists, or a sibling node if exists.
+find the next QuestionNodes from given option(or null) and returns a children questionNode if exists, or a sibling 
+node if exists.
+
+- QuestionCounter
+The question Counter is used to increase the counter, show the number, or finish the counter if the limit was exceeded.
+
+- StatusChecker
+It's used to know if the questionNode is enabled (to show or ignore that questionNode), and if is visible in review mode.
+
+-ReminderStatusChecker:
+Its extends StatusChecer, and overwrite some methods like isEnabled() to know if the Reminder is enabled.
+
+-WarningStatusChecker
+Its extends StatusChecer, and overwrite some methods like isEnabled() to know if the warning is enabled.
+
 
 The follow JavaDoc contains more information
 
