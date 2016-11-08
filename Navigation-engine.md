@@ -171,6 +171,7 @@ The engine annotate all the especial questions and controls when shown or hidden
 
 ### How works
 
+![](https://cloud.githubusercontent.com/assets/5302538/20085444/33ea935c-a569-11e6-8770-87386bd61376.png)
 
 |Class |Description |
 |:-:|:-:|
@@ -182,25 +183,6 @@ The engine annotate all the especial questions and controls when shown or hidden
 |ReminderStatusChecker|Checker that helps to decide if a node is visible or not according to the current survey values. This policy will be attached to those nodes with a Reminder relationship.|
 |WarningStatusChecker|Checker that helps to decide if a node is visible or not according to the current survey values. This policy will be attached to those nodes with a Reminder relationship.|
 
-### Navigation Engine order
-
-The graph path starts from a questionRoot, the first level is a group of questions without parent ordered by order field. The questionRoot is the lowest question.
-
-
-The following questionNode for a questionNode is chosen in this order:
-
-First, the children. If the questionNode have children (if the combination of question+option exists with "parent-child" operation, its have children), the next question node is, the questionNode child with the lowest order.
-
-The exception of this is in the questionRoot questionNode because the questionRoot  haven't parents.
-
-Second, the sibling, if the questionNode have more QuestionNodes in the same level (same parent, or without parent in the first level), the sibling is the questionNode  with the lowest order starting from the actual questionNode order). 
-
-When the questionNode don't have more siblings or children, the selected path into the graph is finished.
-
-
-### Navigation Engine workflow
-
-![](https://cloud.githubusercontent.com/assets/5302538/20085444/33ea935c-a569-11e6-8770-87386bd61376.png)
 
 When a survey fragment starts, the DynamicTabAdapter creates the NavigationController using the NavigationBuilder buildController method.
    
@@ -238,29 +220,9 @@ returns the next sibling, if is not enabled move to the next(null) recursively.
 
 - NavigationController
 
-After the navigationController was created by the NavigationBuilder, is the DynamicTabAdapter the in charged of  the navigationController.
+After the navigationController was created by the NavigationBuilder, the in charged of  the navigationController is the DynamicTabAdapter.
 The navigationController looks into the questionNodes for find the next QuestionNode or the previous questionNode, or for knows the type of QuestioNode (warning, reminder, counter...) or other information like the StatusChecker.
-
-NavigationController methods (Controlled by DynamicTabAdapter) :
-The NavigationController have isMovingToForward, rootNode, visited list, nonVisibleNode currentTotal and currentPosition variables.
-
-currentTotal is the total of the question total field in the database. Is used for pagination, and it could be change when the user moves between the nodes.
-
-currentPosition is actual position of the navigation.
-
-isMovingToForward  its a flag used to prevent a multiple click of the user in the same option (this could skip some questions)
-
-nonVisibleNode A reference to a node that is shown it wont be shown up in previous movement such as Warnings
-
-rootNode Points to the first question. Its used to move to the init.
-
-
-Question previous()
-find the previous question from the QuestionNodes.
-
-QuestionNode findNext(Option)
-find the next QuestionNodes from given option(or null) and returns a children questionNode if exists, or a sibling 
-node if exists.
+ 
 
 - QuestionCounter
 
@@ -276,8 +238,27 @@ Its extends StatusChecer, and overwrite some methods like isEnabled() to know if
 
 - WarningStatusChecker
 
-Its extends StatusChecer, and overwrite some methods like isEnabled() to know if the warning is enabled.
+Its extends StatusChecker, and overwrite some methods like isEnabled() to know if the warning is enabled.
 
+
+### Navigation Engine workflow
+
+![Question workflow](https://cloud.githubusercontent.com/assets/5302538/20111952/917f7e84-a5ea-11e6-813b-5ead5ba089f8.png)
+
+The graph path starts from a questionRoot, the first level is a group of questions without parent ordered by order field. The questionRoot is the lowest question.
+
+- The order: 
+
+The following questionNode for a questionNode is chosen in this order:
+
+First, the children. If the questionNode have children (if the combination of question+option exists with "parent-child" operation, its have children), the next question node is, the questionNode child with the lowest order.
+
+The exception of this is in the questionRoot questionNode because the questionRoot  haven't parents.
+
+Second, the sibling, if the questionNode have more QuestionNodes in the same level (same parent, or without parent in the first level), the sibling is the questionNode  with the lowest order starting from the actual questionNode order). 
+
+When the questionNode don't have more siblings or children, the selected path into the graph is finished.
+  
 
 The follow JavaDoc contains more information
 
