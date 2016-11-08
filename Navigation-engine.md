@@ -216,6 +216,25 @@ next()
 returns the next sibling, if is not enabled move to the next(null) recursively.
 
 
+NavigationController methods :
+The questionController have isMovingToForward, rootNode, visited list, nonVisibleNode currentTotal and currentPosition variables.
+
+currentTotal is the total of the question total field in the database. Is used for pagination, and it could be change when the user moves between the nodes.
+
+currentPosition is actual position of the navigation.
+
+isMovingToForward  its a flag used to prevent a multiple click of the user in the same option (this could skipe some questions)
+
+nonVisibleNode A reference to a node that is shown it wont be shown up in previous movement such as Warnings
+
+rootNode Points to the first question. Its used to move to the init.
+
+
+Question previous()
+find the previous question from the questionNodes.
+
+QuestionNode findNext(Option)
+find the next questionNodes from given option(or null) and returns a children questionNode if exists, or a sibling node if exists.
 
 
 ### Navigation Engine Javadoc
