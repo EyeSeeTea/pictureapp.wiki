@@ -260,15 +260,19 @@ find the next QuestionNodes from given option(or null) and returns a children qu
 node if exists.
 
 - QuestionCounter
+
 The question Counter is used to increase the counter, show the number, or finish the counter if the limit was exceeded.
 
 - StatusChecker
+
 It's used to know if the questionNode is enabled (to show or ignore that questionNode), and if is visible in review mode.
 
--ReminderStatusChecker:
+- ReminderStatusChecker
+
 Its extends StatusChecer, and overwrite some methods like isEnabled() to know if the Reminder is enabled.
 
--WarningStatusChecker
+- WarningStatusChecker
+
 Its extends StatusChecer, and overwrite some methods like isEnabled() to know if the warning is enabled.
 
 
