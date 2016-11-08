@@ -268,6 +268,8 @@ The follow JavaDoc contains more information
 
 ### Navigation Engine Uml 
 
+(graph generated with simpleUML)
+
 ![](https://cloud.githubusercontent.com/assets/5302538/20085437/2c6e62a2-a569-11e6-9842-703d68cf0600.png)
 
 ***
