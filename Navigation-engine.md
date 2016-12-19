@@ -150,7 +150,8 @@ The question id 4 is age question, if you enter a value between 10 and 20, it wi
 |HIDDEN | It is a hidden question, their value depending of the matcher question option|
 |SWITCH_BUTTON | Its a switch button with two options. One of the two options should be the default option. The default option is a optionAttribute attribute|  
 |QUESTION_LABEL |  It is a question without dataelement, and without options. The question is represented by its image and its  Form name |    
-
+|IMAGE_RADIO_GROUP |  It is a questions with options represented as radio button with image |
+|IMAGE_RADIO_GROUP_NO_DATAELEMENT | It is the same of IMAGE_RADIO_GROUP but without dataelement |
 
 ***
 
