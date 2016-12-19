@@ -142,9 +142,9 @@ The question id 4 is age question, if you enter a value between 10 and 20, it wi
 |PHONE | It is a numeric input controlled by an editext, it use the phonemask to filter the numbers|
 |IMAGES_3 | It is a question with three options represented in vertical as images|  
 |IMAGES_5 | It is a question with five options represented as images, two in the first row, two in the second row, and one in the last row|
-|COUNTER | It is type of question used  as counter. its needs three options, the first is the Text, the second is the counter button text, and the third is the incorrect button text | 
-|WARNING | It is type of question used as warning when some value was wrong. Needs two buttons, the first contains the text and the second contains the option text|
-|REMINDER | It is type of question used as reminder when some value was selected. Needs two buttons, the first contains the text and the second contains the option text|
+|COUNTER | It is type of question used  as counter. its needs three options, the first is the counter information, code and name are two texts that inform about the counter question. In Laos and Cambodia only code is used but Myanmar is also using name. The second is the counter button text. And the third is the incorrect button text | 
+|WARNING | It is type of question used as warning when some value was wrong. Needs two options, the first contains the warning information, code and name are two texts that inform about the warning. In Laos and Cambodia only code is used but Myanmar is also using name. The second option contains the option text|
+|REMINDER | It is type of question used as reminder when some value was selected. Needs two options, the first contains the reminder information, code and name are two texts that inform about the reminder. In Laos and Cambodia only code is used but Myanmar is also using name. The second contains the option text|
 |DROPDOWN_OU_LIST |  It is a dropdown controlled by a spinner. The options will be populated from the sdk organisation units|  
 |IMAGE_3_NO_DATAELEMENT | It is the same of IMAGES_3 but without dataelement|
 |HIDDEN | It is a hidden question, their value depending of the matcher question option|
