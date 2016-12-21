@@ -34,7 +34,7 @@ And remember, the options for a question are related from the answer table. The 
 |:-:|:-:|
 |Reminders|Reminder relationships are reminders to the user, they do not save any value and you can advance to the next question.|
 |Warnings| Warning type relationships alert the user from a wrong option and prevent the user from moving forward, and minValue and maxValue are limited in the QuestionThresholds table.|
-|Counters| The counter type relationships are questions that count the number of times the user selects them, exits the possibility of going back without counting the pulsation and can only be advanced if the limit is exceeded. They are limited by the factor field, if this is 0 the limit is infinite.|
+|Counters| The counter type relationships are questions that count the number of times the user selects them, exists the possibility of going back without counting the pulsation and can only be advanced if the limit is exceeded. They are limited by the factor field, if this is 0 the limit is infinite.|
 
 ## How create these relations
 
@@ -45,23 +45,30 @@ QuestionOption table:
 
 |Id_question |id_option |id_match |
 |:-:|:-:|:-:|
-|1|1|1| 
+|1|1|1|  //id question = 1 is for example the RDT question. 1 is for example the invalid option
+|1|1|2|  
 
 Match table:
 
 |id_match |id_question_relation |
 |:-:|:-:|
-|1|1|
+|1|1| 
+|2|2| 
 
 QuestionRelation table:
 
 |id_question_relation |operation  |id_question|
 |:-:|:-:|:-:|
-|1|1|2|
+|1|2|2| //count operation
+|1|1|2| //parent-child operation
 
-Question 1 with option 1 activates option 2 of type counter.
-
+The Question 2 is the counter question ( with the image, text, and invalid or go back buttons).
+The Question 1 and option 1 is the parent of the Counter.
 We have an example of this in the question Invalid, and it is explained with the commented diagram of the initial csv of myanmar. [Myanmar initial diagram](Navigation-engine#myanmar-initial-diagram)
+ 
+- The counter screen (with invalid or return buttons) needs be a child of the "Question + option".
+- The counter screen should has a Counter relationship with their parent.
+- The counter can be finish a survey if the factor of the parent option is more than 0.
 
 ### Reminder
 
